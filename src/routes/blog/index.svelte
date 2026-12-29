@@ -1,7 +1,5 @@
 <script context="module">
-  import { Styles } from "sveltestrap";
   import { base } from "$app/paths";
-  import { Col, Container, Row, Image } from "sveltestrap";
   import Nav from "$lib/Nav.svelte";
   export async function load({ fetch }) {
     const posts = await fetch(`${base}/blog/blog.json`).then((r) => r.json());
@@ -22,80 +20,91 @@
   />
 </svelte:head>
 
-<Styles />
-
-<Container sm>
+<div class="container">
   <Nav />
 
-  <Row>
-    <Col>
-      <h2>Posts</h2>
-      <hr />
-      {#each posts as post}
-        {#if post.metadata.draft !== true}
-          <a href={`${base}/${post.slug}`} class="portfolio_link">
-            <div class="post_title" data-title={post.metadata.title}>
-              {post.metadata.title}
-            </div>
-            <div class="excerpt">{post.metadata.excerpt}</div>
-          </a>
-          <hr />
-        {/if}
-      {/each}
-    </Col>
-  </Row>
-</Container>
+  <header class="blog-header">
+    <h1>Blog</h1>
+  </header>
+
+  <div class="posts-list">
+    {#each posts as post}
+      {#if post.metadata.draft !== true}
+        <a href={`${base}/${post.slug}`} class="post-card">
+          <span class="post-date">{post.metadata.date}</span>
+          <h2 class="post-title">{post.metadata.title}</h2>
+          <p class="post-excerpt">{post.metadata.excerpt}</p>
+        </a>
+      {/if}
+    {/each}
+  </div>
+</div>
 
 <style>
   :global(body) {
-    font-family: "Inter", "Avenir", "Nunito", sans-serif;
+    font-family: "Merriweather", "Avenir";
   }
 
-  h2 {
-    font-family: "Inter", sans-serif;
-    margin-top: 1em;
-    font-weight: 600;
-    color: #222;
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
   }
 
-  p {
-    font-family: "Inter", sans-serif;
-    font-size: 0.95em;
-    font-weight: 400;
-    text-align: left;
-    color: black;
-  }
-
-  h2 {
-    margin-bottom: 20px;
-  }
-
-  .portfolio_link {
-    /* font-family: "Avenir", sans-serif; */
-    margin-bottom: 20px;
+  .blog-header {
     margin-top: 20px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    padding-left: 3px;
-    color: #222;
-    text-decoration: none !important;
+    margin-bottom: 20px;
   }
 
-  .portfolio_link:hover {
-    cursor: pointer;
-    color: #666;
+  .blog-header h1 {
+    font-family: "Merriweather", "Avenir";
+    font-size: 3em;
+    font-weight: 400;
+    color: #111;
+    margin: 0;
   }
 
-  .post_title {
-    font-size: 1.6em;
-    color: black;
-  }
-  .excerpt {
-    font-size: 1.1em;
-    color: #afafaf;
+  .posts-list {
+    margin-top: 2em;
   }
 
-  .me_img {
-    width: 40%;
+  .post-card {
+    display: block;
+    padding: 1em 0;
+    text-decoration: none;
+    border-bottom: 1px solid #afafaf;
+  }
+
+  .post-card:hover .post-title {
+    color: #0CA7DB;
+  }
+
+  .post-date {
+    font-size: 0.85em;
+    color: #888;
+  }
+
+  .post-title {
+    font-family: "Merriweather", "Avenir";
+    font-size: 1.3em;
+    font-weight: 400;
+    color: #111;
+    margin: 0.25em 0 0.5em;
+  }
+
+  .post-excerpt {
+    font-size: 0.95em;
+    color: #555;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .blog-header h1 {
+      font-size: 1.8em;
+    }
+
+    .post-title {
+      font-size: 1.1em;
+    }
   }
 </style>

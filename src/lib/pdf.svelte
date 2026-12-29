@@ -1,7 +1,6 @@
-<script> 
+<script>
     export let url;
     export let meta;
-    import { Col, Container, Row } from "sveltestrap";
     import { browser } from '$app/env';
     import { onMount } from 'svelte';
     import * as PDFJS from "pdfjs-dist";
@@ -161,47 +160,59 @@ function queueRenderPage(num) {
 
 </script> 
 
-<div class="card_container"> 
-    <Row>
-        <Col>
-        <div class="pdf_holder"> 
-            <canvas class="pdf_viewer" bind:this={canvas} > 
-            </canvas>
-            <div class="controls"> 
-                <div class="left">
-                    <span on:click={onPrevPage}> {'<'} </span>
+<div class="card_container">
+    <div class="row">
+        <div class="col">
+            <div class="pdf_holder">
+                <canvas class="pdf_viewer" bind:this={canvas}>
+                </canvas>
+                <div class="controls">
+                    <div class="left">
+                        <span on:click={onPrevPage}> {'<'} </span>
+                    </div>
+                    <div class="middle">
+                        <span> {pageNum} / {numPages} </span>
+                    </div>
+                    <div class="right">
+                        <span on:click={onNextPage}> {'>'} </span>
+                    </div>
                 </div>
-                <div class="middle"> 
-                    <span> {pageNum} / {numPages} </span>
-                </div>
-                <div class="right">
-                    <span on:click={onNextPage}> {'>'} </span>
-                </div>            
             </div>
         </div>
-    </Col>
-    <Col>
-        <div class="meta_holder"> 
-            <h3> {meta.name} </h3>
-            <p> {meta.authors} </p>
-            <p> {meta.conf} </p>
-            <p> <span> Abstract: </span> {meta.abstract}</p>
-            <div class="options"> 
-                <div class="option" on:click={() => {window.open(url)}}> 
-                    <span> Download </span>
+        <div class="col">
+            <div class="meta_holder">
+                <h3> {meta.name} </h3>
+                <p> {meta.authors} </p>
+                <p> {meta.conf} </p>
+                <p> <span> Abstract: </span> {meta.abstract}</p>
+                <div class="options">
+                    <div class="option" on:click={() => {window.open(url)}}>
+                        <span> Download </span>
+                    </div>
+                    <div class="option" on:click={downloadBibtex}>
+                        <span> BibTex </span>
+                    </div>
                 </div>
-                <div class="option" on:click={downloadBibtex}> 
-                    <span> BibTex </span>
-                </div>
+            </div>
         </div>
-    </Col>
-    </Row>  
+    </div>
 </div>
-<style> 
+<style>
 
-.card_container { 
-    width: 100%; 
-    height: 100%; 
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.col {
+    flex: 1;
+    min-width: 0;
+}
+
+.card_container {
+    width: 100%;
+    height: 100%;
     border: none;
     background: none;
 }
@@ -379,26 +390,50 @@ canvas {
     /* border-radius: 5px; */
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 768px) {
+    .row {
+      flex-direction: column;
+    }
 
-    .meta_holder { 
+    .meta_holder {
+      font-size: 0.85em;
+      margin-left: 0;
+      margin-top: 1em;
+    }
+
+    .pdf_holder .controls {
+      left: 25%;
+      width: 50%;
+    }
+
+    .controls {
+      width: 50%;
+    }
+
+    .left,
+    .right {
+      font-size: 0.75em;
+      padding: 0.5em;
+    }
+
+    .middle {
       font-size: 0.75em;
     }
 
-    .left{
-        font-size: 0.5em;
+    .left span,
+    .right span {
+      font-size: 1.2em;
+      padding: 0.25em 0.5em;
     }
 
-    .right{
-        font-size: 0.5em;
+    .options {
+      flex-wrap: wrap;
+      gap: 0.5em;
     }
 
-    .middle{
-        font-size: 0.5em;
+    .option {
+      margin-right: 0;
     }
-
-    
-
 }
 
 </style>

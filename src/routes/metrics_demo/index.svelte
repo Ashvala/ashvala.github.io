@@ -1,10 +1,7 @@
 <script>
-  import { Styles } from "sveltestrap";
   import { base } from "$app/paths";
-  import { Col, Container, Row } from "sveltestrap";
   import Col1 from "./Col1.md";
   import Col2 from "./Col2.md";
-  //  import Col3 from "./Col3.md"
 
   function goBack() {
     window.history.back();
@@ -23,20 +20,37 @@
     <i class="las la-angle-left" />
   </div>
 
-  <Container>
+  <div class="container">
     <h1>Evaluating Neural Audio Synthesizers</h1>
     <hr />
-    <Row>
-      <Col>
+    <div class="row">
+      <div class="col">
         <div class="content">
           <Col1 />
         </div>
-      </Col>
-    </Row>
-  </Container>
+      </div>
+    </div>
+  </div>
 </div>
 
 <style>
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .col {
+    flex: 1;
+    min-width: 0;
+  }
+
   :global(body) {
     margin: 0;
     padding: 0;

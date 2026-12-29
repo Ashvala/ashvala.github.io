@@ -1,7 +1,5 @@
 <script context="module">
-  import { Styles } from "sveltestrap";
   import { base } from "$app/paths";
-  import { Col, Container, Row, Image } from "sveltestrap";
   import Nav from "$lib/Nav.svelte";
   export async function load({ fetch }) {
     const posts = await fetch(`${base}/portfolio/portfolio.json`).then((r) =>
@@ -24,13 +22,11 @@
   />
 </svelte:head>
 
-<Styles />
-
-<Container>
+<div class="container">
   <Nav />
 
-  <Row>
-    <Col>
+  <div class="row">
+    <div class="col">
       <h2>Portfolio</h2>
       {#each posts as post}
         <a href={`${base}/${post.portfolioslug}`}>
@@ -39,13 +35,30 @@
           </div>
         </a>
       {/each}
-    </Col>
-  </Row>
-</Container>
+    </div>
+  </div>
+</div>
 
 <style>
   :global(body) {
     font-family: "Avenir", "Nunito", sans-serif;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .col {
+    flex: 1;
+    min-width: 0;
   }
   a h1 {
     text-decoration: None;

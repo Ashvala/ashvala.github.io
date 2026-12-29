@@ -13,8 +13,6 @@
 
 <script>
   export let post;
-  import { Styles } from "sveltestrap";
-  import { Col, Container, Row } from "sveltestrap";
   import { onMount } from "svelte";
   let date = post.metadata.date.toUpperCase();
   onMount(() => {
@@ -46,44 +44,156 @@
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
   </script>
 </svelte:head>
-<Styles />
-<Container sm>
+
+<div class="container">
   <Nav />
-  <Row />
-  <Row>
-    <h1 class="title">{post.metadata.title}</h1>
-    <h4 class="date">{date}</h4>
+  <article class="post">
+    <header class="post-header">
+      <a href="/blog" class="back-link">
+        <span>&larr;</span> All posts
+      </a>
+      <h1 class="title">{post.metadata.title}</h1>
+      <time class="date">{date}</time>
+    </header>
     <div class="post_content">
       {@html post.content}
     </div>
-  </Row>
-</Container>
+  </article>
+</div>
 
-<style lang="scss">
-  @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap");
+<style>
+  :global(body) {
+    font-family: "Merriweather", "Avenir";
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .post {
+    margin-top: 1rem;
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+    color: #666;
+    text-decoration: none;
+    margin-bottom: 1rem;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: #0CA7DB;
+  }
+
+  .back-link span {
+    font-size: 1.1em;
+  }
 
   h1.title {
-    margin-bottom: 10px;    
-    color: #222;
+    font-family: "Merriweather", "Avenir";
+    font-size: 2.5em;
+    font-weight: 400;
+    color: #111;
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
   }
-  .post_content a {
-    text-decoration: none;
-    color: #afafaf;
+
+  .date {
+    display: block;
+    font-size: 0.9rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
   }
 
   .post_content {
-    width: 60%;
-    margin-top: 1em;
-    line-height: 1.5em;
-    font-family: Georgia, "Times New Roman", Times, serif;
-    font-size: 1.2em;
+    margin-top: 2em;
+    font-family: "Merriweather", "Avenir";
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #222;
+  }
+
+  .post_content a {
+    color: #0CA7DB;
+  }
+
+  .post_content a:hover {
+    color: #087ca3;
+  }
+
+  .post_content p {
+    font-size: 0.95em;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .post_content h2,
+  .post_content h3,
+  .post_content h4 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
     color: #111;
   }
 
-
-
-  .date{
-    color: #aaa;
+  .post_content code {
+    font-family: "Iosevka Web", "SF Mono", Consolas, monospace;
+    font-size: 0.9em;
+    background: #f4f4f4;
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
   }
 
+  .post_content pre {
+    background: #f8f8f8;
+    padding: 1rem;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  .post_content pre code {
+    background: none;
+    padding: 0;
+  }
+
+  .post_content blockquote {
+    border-left: 3px solid #0CA7DB;
+    margin: 1.5em 0;
+    padding-left: 1em;
+    color: #555;
+    font-style: italic;
+  }
+
+  .post_content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1rem 3rem;
+    }
+
+    h1.title {
+      font-size: 1.75rem;
+    }
+
+    .post_content {
+      width: 100%;
+      font-size: 1.05rem;
+    }
+  }
 </style>
