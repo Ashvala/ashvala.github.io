@@ -82,7 +82,7 @@
     font-family: "Avenir", sans-serif;
     margin-top: 1em;
     margin-bottom: 20px;
-    color: #111;
+    color: white;
   }
 
   .portfolio_link {
@@ -94,7 +94,7 @@
     padding-bottom: 10px;
     padding-left: 3px;
     text-decoration: none !important;
-    color: #333;
+    color: #aaa;
   }
 
   .portfolio_link:hover {

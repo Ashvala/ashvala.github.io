@@ -64,7 +64,7 @@
   }
   h1.title {
     margin-bottom: 10px;
-    color: #111;
+    color: #eee;
   }
 
   a {
@@ -77,7 +77,7 @@
     line-height: 1.5em;
     font-family: "Nunito";
     font-size: 1.1em;
-    color: #222;
+    color: #ddd;
   }
   .portfolio_meta_tech_item {
     display: inline-block;
