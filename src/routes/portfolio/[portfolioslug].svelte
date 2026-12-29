@@ -79,11 +79,14 @@
     font-size: 1.1em;
     color: #ddd;
   }
+  .post_content :global(a) {
+    color: var(--link, #0b6f91);
+  }
   .portfolio_meta_tech_item {
     display: inline-block;
     margin-right: 1em;
     padding: 6px;
-    background: #222;
+    background: var(--tag, #222);
     color: white;
     border-radius: 5px;
     margin-bottom: 1em;

@@ -79,7 +79,7 @@
   .post-header {
     margin-bottom: 2rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--rule, #e0e0e0);
   }
 
   .back-link {
@@ -87,7 +87,7 @@
     align-items: center;
     gap: 0.25rem;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted, #666);
     text-decoration: none;
     margin-bottom: 1rem;
     transition: color 0.2s ease;
@@ -105,7 +105,7 @@
     font-family: "Merriweather", "Avenir";
     font-size: 2.5em;
     font-weight: 400;
-    color: #111;
+    color: var(--ink, #111);
     margin: 0 0 0.5rem;
     line-height: 1.2;
   }
@@ -113,7 +113,7 @@
   .date {
     display: block;
     font-size: 0.9rem;
-    color: #888;
+    color: var(--faint, #888);
     text-transform: uppercase;
     letter-spacing: 0.03em;
   }
@@ -123,15 +123,11 @@
     font-family: "Merriweather", "Avenir";
     font-size: 1.1em;
     line-height: 1.8;
-    color: #222;
+    color: var(--ink-soft, #222);
   }
 
-  .post_content a {
-    color: #0CA7DB;
-  }
-
-  .post_content a:hover {
-    color: #087ca3;
+  .post_content :global(a) {
+    color: var(--link, #0b6f91);
   }
 
   .post_content p {
@@ -145,19 +141,19 @@
   .post_content h4 {
     margin-top: 1.5em;
     margin-bottom: 0.5em;
-    color: #111;
+    color: var(--ink, #111);
   }
 
   .post_content code {
     font-family: "Iosevka Web", "SF Mono", Consolas, monospace;
     font-size: 0.9em;
-    background: #f4f4f4;
+    background: var(--code, #f4f4f4);
     padding: 0.15em 0.4em;
     border-radius: 3px;
   }
 
   .post_content pre {
-    background: #f8f8f8;
+    background: var(--code, #f8f8f8);
     padding: 1rem;
     border-radius: 6px;
     overflow-x: auto;
@@ -172,7 +168,7 @@
     border-left: 3px solid #0CA7DB;
     margin: 1.5em 0;
     padding-left: 1em;
-    color: #555;
+    color: var(--muted, #555);
     font-style: italic;
   }
 

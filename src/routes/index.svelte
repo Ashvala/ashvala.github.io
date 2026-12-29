@@ -13,6 +13,13 @@
       "https://scholar.google.com/citations?user=zsDPEzgAAAAJ&hl=en&oi=ao",
     linkedin: "https://www.linkedin.com/in/ashvalavinay/",
   };
+  let social_names = {
+    github: "GitHub",
+    twitter: "Twitter",
+    instagram: "Instagram",
+    scholar: "Google Scholar",
+    linkedin: "LinkedIn",
+  };
 </script>
 
 <svelte:head>
@@ -53,10 +60,12 @@
 
         <div class="socials">
           {#each Object.keys(social_urls) as social}
-            <a href={social_urls[social]}>
+            <a href={social_urls[social]} aria-label={social_names[social]}>
               {#if social == "scholar"}
                 <!-- https://icons8.com/icon/okYCvWotC0uX/google-scholar -->
                 <svg
+                  class="scholar"
+                  aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
                   x="0px"
                   y="0px"
@@ -69,7 +78,7 @@
                   />
                 </svg>
               {:else}
-                <i class="lab la-{social}" />
+                <i class="lab la-{social}" aria-hidden="true" />
               {/if}
               <!-- <i class="lab la-{social}"></i> -->
             </a>
@@ -118,28 +127,31 @@
   }
 
   .thumbnail {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--frame-edge, #dee2e6);
     border-radius: 0.25rem;
     padding: 0.25rem;
-    background-color: #fff;
+    background-color: var(--frame, #fff);
   }
 
   .content {
     margin-right: auto;
     margin-top: 20px;
     font-size: 1em;
-    color: black;
+    color: var(--text, black);
   }
 
+  /* Level with the top of the heading's capitals. */
   .me_img {
-    margin-top: 20px;
+    margin-top: calc(2em + 10px);
   }
 
   h1 {
     font-family: "Merriweather", "Avenir";
     font-size: 3em;
     font-weight: 400;
-    color: #111;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--ink, #111);
   }
 
   p {
@@ -147,6 +159,10 @@
     font-size: 0.95em;
     font-weight: 400;
     text-align: left;
+  }
+
+  p a {
+    color: var(--link, #0b6f91);
   }
 
   h2 {
@@ -189,17 +205,29 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    margin-top: 2em;
+    margin: 1.25em 0;
     font-size: 2em;
-    color: #222;
+    color: var(--ink-soft, #222);
   }
 
   .socials a {
-    color: #222;
+    display: inline-flex;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--ink-soft, #222);
+    transition: color 0.2s ease;
   }
 
   .socials a:hover {
-    color: #333;
+    color: #0ca7db;
+  }
+
+  /* The other icons leave a margin inside their box. Match their drawn size. */
+  .scholar {
+    width: 0.82em;
+    height: 0.82em;
+    margin: 0.09em;
+    fill: currentColor;
   }
   .pdf_container {
     display: flex;
@@ -208,7 +236,7 @@
     align-items: center;
     width: 100%;
     height: 100%;
-    margin-bottom: 2em;
+    margin-bottom: 3em;
   }
   .content {
     margin-top: 2em;

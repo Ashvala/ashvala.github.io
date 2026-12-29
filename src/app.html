@@ -5,6 +5,36 @@
 
     <link rel="icon" href="/favicon.png" />
     <style>
+      /* Dark mode: the same design at night. These exist only in the dark, so
+         each use falls back to its light color: var(--ink, #111). Screen only,
+         so printing stays light. */
+      @media screen and (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --page: #1b1b1b;
+          --text: #e6e6e6;
+          --ink: #efefef;
+          --ink-soft: #dcdcdc;
+          --body: #dcdcdc;
+          --muted: #b0b0b0;
+          --faint: #989898;
+          --rule: #555;
+          --link: #5fc6ea;
+          --frame: #333;
+          --frame-edge: #444;
+          --code: #2b2b2b;
+          --tag: #333;
+          --paper: 0.93;
+          --cv-desk: #1b1b1b;
+          --cv-sheet: #242424;
+          --hairline: #444;
+        }
+      }
+      a:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid #0ca7db;
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
       .bg-light {
         background-color: #333;
       }
@@ -61,8 +91,8 @@
       }
     }
       body{
-        background: #efefef !important;
-        color: white;
+        background: var(--page, #efefef) !important;
+        color: var(--body, #212529) !important;
       }
     </style>
 
@@ -76,7 +106,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css"
     />
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Merriweather">
+          href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lusitana">
 
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">

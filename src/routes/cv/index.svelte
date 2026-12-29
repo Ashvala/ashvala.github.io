@@ -24,14 +24,14 @@
 <style>
   main {
     min-height: 100vh;
-    background: #f8f9fa;
+    background: var(--cv-desk, #f8f9fa);
   }
 
   .cv-page {
     max-width: 900px;
     margin: 0 auto;
     padding: 2rem 2rem 4rem;
-    background: #fff;
+    background: var(--cv-sheet, #fff);
     min-height: 100vh;
   }
 
@@ -41,8 +41,8 @@
     left: 1rem;
     width: 40px;
     height: 40px;
-    color: #333;
-    background: #fff;
+    color: var(--ink-soft, #333);
+    background: var(--frame, #fff);
     border-radius: 50%;
     cursor: pointer;
     z-index: 100;

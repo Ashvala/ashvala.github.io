@@ -17,7 +17,7 @@
 <style>
   a {
     text-decoration: none;
-    color: #222;
+    color: var(--ink-soft, #222);
     align-self: center;
   }
 
@@ -40,7 +40,7 @@
     width: 100%;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #afafaf;
+    border-bottom: 1px solid var(--rule, #afafaf);
     flex-wrap: wrap;
   }
 
@@ -57,6 +57,10 @@
     align-content: center;
     justify-content: center;
     font-weight: bold;
+  }
+
+  li:last-child {
+    padding-right: 0;
   }
 
   @media (max-width: 768px) {
@@ -79,6 +83,10 @@
 
     li {
       padding: 0.5em 1em;
+    }
+
+    li:last-child {
+      padding-right: 1em;
     }
   }
 </style>

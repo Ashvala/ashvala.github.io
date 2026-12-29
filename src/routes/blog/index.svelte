@@ -60,7 +60,7 @@
     font-family: "Merriweather", "Avenir";
     font-size: 3em;
     font-weight: 400;
-    color: #111;
+    color: var(--ink, #111);
     margin: 0;
   }
 
@@ -72,7 +72,7 @@
     display: block;
     padding: 1em 0;
     text-decoration: none;
-    border-bottom: 1px solid #afafaf;
+    border-bottom: 1px solid var(--rule, #afafaf);
   }
 
   .post-card:hover .post-title {
@@ -81,20 +81,20 @@
 
   .post-date {
     font-size: 0.85em;
-    color: #888;
+    color: var(--faint, #888);
   }
 
   .post-title {
     font-family: "Merriweather", "Avenir";
     font-size: 1.3em;
     font-weight: 400;
-    color: #111;
+    color: var(--ink, #111);
     margin: 0.25em 0 0.5em;
   }
 
   .post-excerpt {
     font-size: 0.95em;
-    color: #555;
+    color: var(--muted, #555);
     margin: 0;
   }
 

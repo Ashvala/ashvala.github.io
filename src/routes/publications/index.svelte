@@ -51,12 +51,12 @@
     }
 
     .mainContainer {
-        color: #333;
+        color: var(--ink-soft, #333);
     }
     h2{
         margin-top: 1em;
         font-weight: 600;
-        color: #222;
+        color: var(--ink-soft, #222);
     }
     .pdf_container {
       display: flex;

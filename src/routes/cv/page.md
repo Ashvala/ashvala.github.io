@@ -202,7 +202,7 @@ import resume from "./resume.json";
 
 .cv_container {
     font-family: "Lusitana", "Palatino", "Inter", "Avenir Next";
-    color: #1a1a1a;
+    color: var(--ink, #1a1a1a);
     line-height: 1.6;
 }
 
@@ -222,14 +222,14 @@ import resume from "./resume.json";
 }
 
 .title p {
-    color: #666;
+    color: var(--muted, #666);
     margin-top: 0.5rem;
 }
 
 .resume_header h1 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--ink, #1a1a1a);
     margin: 0;
     letter-spacing: -0.02em;
 }
@@ -243,7 +243,7 @@ import resume from "./resume.json";
 
 .urls a {
     text-decoration: none;
-    color: #444;
+    color: var(--ink-soft, #444);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -271,14 +271,14 @@ h2 {
 
 hr {
     border: none;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--hairline, #e0e0e0);
     margin: 0 0 1.5rem 0;
 }
 
 h3 {
     font-size: 1rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--ink, #1a1a1a);
     margin: 0;
 }
 
@@ -286,7 +286,7 @@ p {
     font-size: 0.95rem;
     line-height: 1.6;
     font-weight: 400;
-    color: #444;
+    color: var(--ink-soft, #444);
     margin: 0.5rem 0;
 }
 
@@ -310,14 +310,14 @@ p {
 
 .work_content p {
     line-height: 1.6;
-    color: #555;
+    color: var(--muted, #555);
 }
 
 .work_box {
     width: 100%;
     margin-bottom: 1.25rem;
     padding-left: 1rem;
-    border-left: 2px solid #e8e8e8;
+    border-left: 2px solid var(--hairline, #e8e8e8);
     transition: border-color 0.2s ease;
 }
 
@@ -416,7 +416,7 @@ h2 a:hover {
     }
 
     .work_box:hover {
-        border-left-color: #e8e8e8;
+        border-left-color: var(--hairline, #e8e8e8);
     }
 }
 

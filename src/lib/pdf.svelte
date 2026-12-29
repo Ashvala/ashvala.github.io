@@ -242,7 +242,7 @@ function queueRenderPage(num) {
 }
 
 .option:hover{ 
-    background: #0CA7DB;
+    background: #0b93c1;
     cursor: pointer;
 }
 
@@ -265,6 +265,7 @@ canvas {
     background: none;
     box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.5);
     border-radius: 11px;
+    filter: brightness(var(--paper, 1));
 
     /* position: absolute; */
 }
@@ -277,7 +278,6 @@ canvas {
     height: 75%; 
     border: none;
     background: none;
-    margin-left: 1em;
     font-family: "Merriweather";
 }
 
