@@ -80,7 +80,7 @@
   </div>
 
   <hr />
-  <h3 id="pubs">Publications</h3>
+  <h3 id="publications">Publications</h3>
   <div class="row">
     <div class="col">
       <div class="content">
