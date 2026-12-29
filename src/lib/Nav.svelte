@@ -1,5 +1,4 @@
 <script>
-  import { Styles } from "sveltestrap";
   import { base } from "$app/paths";
   let showMenu = false;
 </script>
@@ -28,31 +27,58 @@
 
   h1 {
     width: 50%;
+    margin: 0;
   }
+
   nav {
-    display: flex; 
-    height: 64px;
-    margin-top: 10px; 
+    display: flex;
+    height: auto;
+    min-height: 64px;
+    margin-top: 10px;
     margin-bottom: 20px;
     flex-direction: row;
     width: 100%;
     justify-content: space-between;
+    align-items: center;
     border-bottom: 1px solid #afafaf;
-    /* background: #222;  */
+    flex-wrap: wrap;
   }
 
   ul {
     display: inline-flex;
-    width: 50%;
     justify-content: center;
+    margin: 0;
+    padding: 0;
   }
 
   li {
     display: inline-flex;
-    width: 16em;
+    padding: 0 1.5em;
     align-content: center;
     justify-content: center;
     font-weight: bold;
   }
-  
+
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 0.5em;
+      padding-bottom: 1em;
+    }
+
+    h1 {
+      width: 100%;
+      text-align: center;
+    }
+
+    ul {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 0.5em;
+    }
+
+    li {
+      padding: 0.5em 1em;
+    }
+  }
 </style>

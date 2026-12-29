@@ -15,8 +15,6 @@
 
 <script>
   export let post;
-  import { Styles } from "sveltestrap";
-  import { Col, Container, Row } from "sveltestrap";
   console.log(post.metadata.Tech);
   export let tech = post.metadata.Tech;
 </script>
@@ -28,10 +26,10 @@
   />
   <title>{post.metadata.title}</title>
 </svelte:head>
-<Styles />
-<Container>
+
+<div class="container">
   <Nav />
-  <Row>
+  <div class="row">
     <h1 class="title">{post.metadata.title}</h1>
     <div class="portfolio_tech">
       {#each tech as techItem}
@@ -43,11 +41,24 @@
     <div class="post_content">
       {@html post.content}
     </div>
-  </Row>
-</Container>
+  </div>
+</div>
 
 <style lang="scss">
   @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;1,200;1,300&display=swap");
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+
   :global(body) {
     font-family: "Avenir", "Nunito", sans-serif;
   }

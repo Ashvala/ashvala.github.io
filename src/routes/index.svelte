@@ -1,7 +1,5 @@
 <script context="module">
-  import { Styles } from "sveltestrap";
   import { base } from "$app/paths";
-  import { Col, Container, Row, Image } from "sveltestrap";
   import Nav from "$lib/Nav.svelte";
   import Footer from "$lib/Footer.svelte";
   import Pdf from "$lib/pdf.svelte";
@@ -25,16 +23,14 @@
   <title>Ashvala Vinay</title>
 </svelte:head>
 
-<Styles />
-
-<Container>
+<div class="container">
   <Nav />
 
-  <Row xs>
-    <Col>
-      <Image thumbnail src="{base}/me.jpg" alt="Ashvala" class="me_img" />
-    </Col>
-    <Col>
+  <div class="row">
+    <div class="col">
+      <img src="{base}/me.jpg" alt="Ashvala" class="me_img thumbnail" />
+    </div>
+    <div class="col">
       <div class="content">
         <h1>Hi, I am Ashvala Vinay!</h1>
         <p>I am a co-founder of <a href="https://nonety.pe"> NoneType! </a></p>
@@ -80,14 +76,13 @@
           {/each}
         </div>
       </div>
-    </Col>
-  </Row>
+    </div>
+  </div>
 
-  <Row />
   <hr />
   <h3 id="pubs">Publications</h3>
-  <Row>
-    <Col>
+  <div class="row">
+    <div class="col">
       <div class="content">
         {#each publications.publications as publication}
           <div class="pdf_container">
@@ -95,14 +90,38 @@
           </div>
         {/each}
       </div>
-    </Col>
-  </Row>
-</Container>
+    </div>
+  </div>
+</div>
 
 <!-- <Footer /> -->
 <style>
   :global(body) {
     font-family: "Merriweather", "Avenir";
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .col {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .thumbnail {
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 0.25rem;
+    background-color: #fff;
   }
 
   .content {
@@ -193,5 +212,31 @@
   }
   .content {
     margin-top: 2em;
+  }
+
+  @media (max-width: 768px) {
+    .row {
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 1.8em;
+    }
+
+    .me_img {
+      width: 60%;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .socials {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1em;
+    }
+
+    .pdf_container {
+      flex-direction: column;
+    }
   }
 </style>

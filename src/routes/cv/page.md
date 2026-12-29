@@ -200,109 +200,224 @@ import resume from "./resume.json";
 
 <style>
 
-.cv_container{
-    font-family: "Lusitana", "Palatino","Inter", "Avenir Next";
+.cv_container {
+    font-family: "Lusitana", "Palatino", "Inter", "Avenir Next";
+    color: #1a1a1a;
+    line-height: 1.6;
 }
 
-
-.resume_header{
+.resume_header {
     display: flex;
     justify-content: space-between;
-    flex-direction: row;
-    margin-bottom: 10px;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #0CA7DB;
 }
 
-.title{
-    width: 80%;
+.title {
+    flex: 1;
+    min-width: 250px;
 }
 
-.resume_header h1{
-    font-size: 24pt;
+.title p {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.resume_header h1 {
+    font-size: 2.5rem;
     font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: -0.02em;
 }
 
-.urls{
+.urls {
     display: flex;
     flex-direction: column;
-    font-size: 8pt;
-    font-family: "Inter";
-
+    gap: 0.4rem;
+    font-size: 0.9rem;
 }
 
-.urls a{
+.urls a {
     text-decoration: none;
-    color: #333;
-
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s ease;
 }
 
-
-
-h2{
-    color: #333;
-    margin-bottom:1em;
-    margin-top:1em;
-    font-size:18px;
-    font-weight: 900;
+.urls a:hover {
+    color: #0CA7DB;
 }
 
-hr{
-    border-top: 0.25px solid #979797;
+.urls a i {
+    width: 1.2em;
+    color: #0CA7DB;
 }
 
-h3{
-    font-size: 16px;
+h2 {
+    color: #0CA7DB;
+    margin-bottom: 0.75rem;
+    margin-top: 0;
+    font-size: 1.25rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-p{
-    font-size: 14px;
-    line-height: 1.5em;
-    font-weight: 500;
-    /* font-family: "Baskervile"; */
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0 0 1.5rem 0;
 }
 
-.work_header{
+h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #444;
+    margin: 0.5rem 0;
+}
+
+.work_header {
     display: flex;
     justify-content: space-between;
     flex-direction: row;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    align-items: center;
+    margin-bottom: 0.5rem;
+    align-items: flex-start;
     page-break-inside: avoid;
 }
 
-.work_title{
+.work_title {
     max-width: 100%;
+    line-height: 1.4;
 }
 
-.work_content{
-    font-size: 10pt;
+.work_content {
+    font-size: 0.9rem;
 }
 
-.work_content p{
-    line-height: 1.5em;
+.work_content p {
+    line-height: 1.6;
+    color: #555;
 }
 
-.work_box{
+.work_box {
     width: 100%;
-    margin-bottom: 1em;
-    margin-top: 1em;
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+    border-left: 2px solid #e8e8e8;
+    transition: border-color 0.2s ease;
 }
 
-.box_container{
-    margin-bottom: 1em;
-    margin-top: 3em;
+.work_box:hover {
+    border-left-color: #0CA7DB;
 }
 
-.svg_container{
+.box_container {
+    margin-bottom: 2rem;
+    margin-top: 2.5rem;
+}
+
+.svg_container {
     display: none;
 }
 
+h2 a {
+    color: #0CA7DB;
+    text-decoration: none;
+}
 
+h2 a:hover {
+    text-decoration: underline;
+}
 
-h2 a{
-    color: #333;
+/* Mobile styles */
+@media (max-width: 600px) {
+    .resume_header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .resume_header h1 {
+        font-size: 2rem;
+    }
+
+    .urls {
+        align-items: center;
+    }
+
+    .work_box {
+        padding-left: 0.75rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .cv_container {
+        font-size: 10pt;
+    }
+
+    .resume_header h1 {
+        font-size: 20pt;
+    }
+
+    .resume_header {
+        border-bottom-width: 1px;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .urls {
+        font-size: 8pt;
+    }
+
+    h2 {
+        font-size: 12pt;
+        margin-top: 0;
+    }
+
+    h3 {
+        font-size: 10pt;
+    }
+
+    p {
+        font-size: 9pt;
+    }
+
+    .work_box {
+        margin-bottom: 0.75rem;
+        border-left-width: 1px;
+    }
+
+    .box_container {
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        page-break-inside: avoid;
+    }
+
+    .svg_container {
+        display: block;
+    }
+
+    .work_box:hover {
+        border-left-color: #e8e8e8;
+    }
 }
 
 </style>

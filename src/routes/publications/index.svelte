@@ -4,23 +4,20 @@
 <script>
     export const ssr = false;
 
-    import { Styles } from "sveltestrap";
     import { base } from "$app/paths";
     import Nav from "$lib/Nav.svelte";
     import Footer from "$lib/Footer.svelte";
-    import { Col, Container, Row } from "sveltestrap";
     import Pdf from "../../lib/pdf.svelte";
     import publications from "./publications.json";
 </script>
 
 
 <div class="mainContainer">
-  <Container>
+  <div class="container">
     <Nav />
     <h2>Publications</h2>
-    <!-- <hr /> -->
-    <Row>
-      <Col>
+    <div class="row">
+      <div class="col">
         <div class="content">
           {#each publications.publications as publication}
           <div class="pdf_container">
@@ -28,14 +25,31 @@
           </div>
           {/each}
         </div>
-      </Col>
-    </Row>
+      </div>
+    </div>
     <Footer />
-  </Container>
+  </div>
 </div>
 
 
-<style> 
+<style>
+    .container {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .col {
+        flex: 1;
+        min-width: 0;
+    }
+
     .mainContainer {
         color: #333;
     }
