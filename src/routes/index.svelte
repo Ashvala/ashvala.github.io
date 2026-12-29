@@ -3,6 +3,8 @@
   import { base } from "$app/paths";
   import { Col, Container, Row, Image } from "sveltestrap";
   import Nav from "$lib/Nav.svelte";
+  import Bio from "$lib/Bio.svelte";
+  import FeaturedProjects from "$lib/FeaturedProjects.svelte";
   import Footer from "$lib/Footer.svelte";
   import Pdf from "$lib/pdf.svelte";
 
@@ -37,23 +39,7 @@
     <Col>
       <div class="content">
         <h1>Hi, I am Ashvala Vinay!</h1>
-        <p>I am a co-founder of <a href="https://nonety.pe"> NoneType! </a></p>
-        <p>
-          Previously, I was a PhD student at Georgia Tech's Center for Music
-          Technology. I worked with Prof. Alexander Lerch on problems related to
-          evaluating generative audio synthesizers.
-        </p>
-        <p>
-          I graduated from Berklee College of Music in 2016. Following that, I
-          worked on some personal projects and helped get two startups off the
-          ground with their software engineering work. After that, I got my
-          Masters in Music Technology at GTCMT.
-        </p>
-        <p>
-          On this page, I will be sharing my work, and some posts where I will
-          discuss music, technology and my progress through the course of my PhD
-          work.
-        </p>
+        <Bio />
 
         <div class="socials">
           {#each Object.keys(social_urls) as social}
@@ -84,6 +70,8 @@
   </Row>
 
   <Row />
+  <hr />
+  <FeaturedProjects />
   <hr />
   <h3 id="pubs">Publications</h3>
   <Row>

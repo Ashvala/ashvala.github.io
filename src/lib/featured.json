@@ -1,0 +1,26 @@
+[
+  {
+    "title": "AQUATk",
+    "href": "/blog/aquatk",
+    "description": "An open-source Python toolkit for measuring the quality of generated audio, with its own Python port of PEAQ.",
+    "tags": ["Python", "ISMIR 2023"]
+  },
+  {
+    "title": "Bioreactive Music",
+    "href": "/portfolio/Bioreactive",
+    "description": "Music driven by heart rate and brainwaves, shown on Red Bull TV's Liquid Science with GZA.",
+    "tags": ["Csound", "Swift", "OSC"]
+  },
+  {
+    "title": "PaperSynth",
+    "href": "/portfolio/PaperSynth",
+    "description": "Write a synthesizer on paper, take a photo, and play it on your phone.",
+    "tags": ["Swift", "CoreML", "AudioKit"]
+  },
+  {
+    "title": "Jie",
+    "href": "/portfolio/Jie",
+    "description": "A jam room in the browser, where everyone who joins gets instruments to play together.",
+    "tags": ["Csound", "Node.js", "Socket.io"]
+  }
+]
